@@ -1,61 +1,72 @@
 package vista;
 
 import javax.swing.JFrame;
+
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 
-/**
- * Ventana principal: barra de menú y panel de pestañas con las 4 pantallas.
- *
- * @author Carlos Dinu
- */
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+// Clase VentanaPrincipal, aquí se crea la interfaz de la ventana
 public class VentanaPrincipal extends JFrame {
 
-    private static final long serialVersionUID = 1L;
-
-    private JTabbedPane pestanas;
+    private JTabbedPane pestannas;
 
     public VentanaPrincipal() {
         setTitle("Sport Dinu - Gestión del gimnasio");
         setSize(900, 600);
-        setLocationRelativeTo(null); // centrar en pantalla
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         crearMenu();
         crearPestanas();
     }
 
-    /** Crea la barra de menú con Archivo y Ayuda. */
     private void crearMenu() {
         JMenuBar barraMenu = new JMenuBar();
 
         JMenu menuArchivo = new JMenu("Archivo");
-        JMenuItem itemSalir = new JMenuItem("Salir");
-        itemSalir.addActionListener(e -> System.exit(0));
-        menuArchivo.add(itemSalir);
-
         JMenu menuAyuda = new JMenu("Ayuda");
+
+        JMenuItem itemSalir = new JMenuItem("Salir");
         JMenuItem itemAcercaDe = new JMenuItem("Acerca de");
-        itemAcercaDe.addActionListener(e -> JOptionPane.showMessageDialog(this,
-                "Sport Dinu\nGestión de socios, reservas y ocupación\nAutor: Carlos Dinu",
-                "Acerca de", JOptionPane.INFORMATION_MESSAGE));
+        
+        itemSalir.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.exit(0);
+            }
+        });
+
+        
+        itemAcercaDe.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JOptionPane.showMessageDialog(VentanaPrincipal.this,
+                        "Sport Dinu\nGestión de socios, reservas y ocupación\nAutor: Carlos Dinu",
+                        "Acerca de", JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
+        
+        menuArchivo.add(itemSalir);
         menuAyuda.add(itemAcercaDe);
 
         barraMenu.add(menuArchivo);
         barraMenu.add(menuAyuda);
+        
         setJMenuBar(barraMenu);
     }
-
-    /** Crea el JTabbedPane con las 4 pantallas obligatorias. */
+    
     private void crearPestanas() {
-        pestanas = new JTabbedPane();
-        pestanas.addTab("Socios", new PanelSocios());
-        pestanas.addTab("Reservas", new PanelReservas());
-        pestanas.addTab("Gráficas", new PanelGraficas());
-        pestanas.addTab("Ocupación", new PanelOcupacion());
-        add(pestanas);
+        pestannas = new JTabbedPane();
+        pestannas.addTab("Socios", new PanelSocios());
+        pestannas.addTab("Reservas", new PanelReservas());
+        pestannas.addTab("Gráficas", new PanelGraficas());
+        pestannas.addTab("Ocupación", new PanelOcupacion());
+        add(pestannas);
     }
 }
