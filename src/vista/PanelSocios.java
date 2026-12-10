@@ -21,11 +21,13 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 
+import modelo.Gimnasio;
 import modelo.Socio;
 import util.Util;
 
 public class PanelSocios extends JPanel {
 
+	private Gimnasio gimnasio;
 	private List<Socio> socios;
 	
 	private JTextField txtNombre;
@@ -37,8 +39,9 @@ public class PanelSocios extends JPanel {
 	private JTable tabla;
 	private DefaultTableModel dtm;
 	
-    public PanelSocios() {
-        this.socios = socios;
+    public PanelSocios(Gimnasio gimnasio) {
+    	this.gimnasio = gimnasio;
+        this.socios = gimnasio.getSocios();
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         
@@ -182,7 +185,8 @@ public class PanelSocios extends JPanel {
     	
     	boolean respuesta = Util.confirmar(this, "¿Eliminar a " + socios.get(fila).getNombreCompleto() + "?");
     	if (respuesta) {
-    		socios.remove(fila);
+    		//socios.remove(fila);
+    		// Hay que crear metodo en gimnasio para eliminar el socio del gimnasio
     		actualizarTabla();
     		limpiarFormulario();
     	}

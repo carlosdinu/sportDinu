@@ -8,6 +8,8 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 
+import modelo.Gimnasio;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -15,6 +17,7 @@ import java.awt.event.ActionListener;
 public class VentanaPrincipal extends JFrame {
 
     private JTabbedPane pestannas;
+    private Gimnasio gimnasio;
 
     public VentanaPrincipal() {
         setTitle("Sport Dinu - Gestión del gimnasio");
@@ -63,7 +66,8 @@ public class VentanaPrincipal extends JFrame {
     
     private void crearPestanas() {
         pestannas = new JTabbedPane();
-        pestannas.addTab("Socios", new PanelSocios());
+        gimnasio = new Gimnasio();
+        pestannas.addTab("Socios", new PanelSocios(gimnasio));
         pestannas.addTab("Reservas", new PanelReservas());
         pestannas.addTab("Gráficas", new PanelGraficas());
         pestannas.addTab("Ocupación", new PanelOcupacion());
