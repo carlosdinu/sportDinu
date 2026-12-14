@@ -1,3 +1,9 @@
+/**
+ * Pestaña 1: gestión de socios. Formulario, tabla y botones para dar de alta,
+ * modificar y eliminar socios, con validación de campos vacíos y duplicados.
+ * @author Carlos Dinu
+ */
+
 package vista;
 
 import java.awt.BorderLayout;
