@@ -1,3 +1,9 @@
+/**
+ * Representa a un socio del gimnasio con su nombre, apellidos, teléfono,
+ * edad y tipo de cuota (Básica, Completa o Estudiante).
+ * @author Carlos Dinu
+ */
+
 package modelo;
 
 public class Socio {

@@ -1,3 +1,9 @@
+/**
+ * Pestaña 4: permite elegir una actividad y un día y muestra su porcentaje
+ * de ocupación con una barra vertical animada.
+ * @author Carlos Dinu
+ */
+
 package vista;
 
 import java.awt.BorderLayout;

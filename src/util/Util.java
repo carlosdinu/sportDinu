@@ -1,3 +1,10 @@
+/**
+ * Clase con métodos de ayuda que se usan en varios paneles: mostrar mensajes
+ * de error o información, pedir confirmación y comprobar textos.
+ * @author Carlos Dinu
+ */
+
+
 package util;
 
 import java.awt.Component;

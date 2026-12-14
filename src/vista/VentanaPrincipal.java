@@ -1,3 +1,9 @@
+/**
+ * Ventana principal (JFrame). Crea la barra de menú y el JTabbedPane con las
+ * 4 pestañas, y se encarga de refrescarlas cuando cambian los datos.
+ * @author Carlos Dinu
+ */
+
 package vista;
 
 import javax.swing.JFrame;

@@ -1,3 +1,9 @@
+/**
+ * Barra de progreso vertical dibujada a mano. Sube o baja animada con un Timer
+ * y cambia de color según el porcentaje: verde, naranja o rojo.
+ * @author Carlos Dinu
+ */
+
 package vista;
 
 import java.awt.Color;

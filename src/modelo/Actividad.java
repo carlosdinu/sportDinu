@@ -1,3 +1,9 @@
+/**
+ * Representa una actividad dirigida del gimnasio (Yoga, Spinning...)
+ * con su aforo máximo de plazas por día.
+ * @author Carlos Dinu
+ */
+
 package modelo;
 
 public class Actividad {

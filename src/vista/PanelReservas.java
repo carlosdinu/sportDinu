@@ -1,3 +1,9 @@
+/**
+ * Pestaña 2: catálogo de actividades, formulario para reservar y tabla de reservas.
+ * Controla el aforo y avisa con un JOptionPane si no quedan plazas suficientes.
+ * @author Carlos Dinu
+ */
+
 package vista;
 
 import java.awt.BorderLayout;

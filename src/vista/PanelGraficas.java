@@ -1,3 +1,9 @@
+/**
+ * Pestaña 3: gráfico de barras horizontales hecho con Graphics2D que muestra
+ * el ranking de plazas reservadas por actividad. Se repinta al reservar o borrar.
+ * @author Carlos Dinu
+ */
+
 package vista;
 
 import java.awt.Color;

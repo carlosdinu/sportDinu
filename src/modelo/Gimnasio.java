@@ -1,3 +1,10 @@
+/**
+ * Guarda todos los datos del programa (socios, actividades y reservas) en listas.
+ * También tiene los cálculos: plazas ocupadas y libres, totales para la gráfica,
+ * porcentaje de ocupación y borrar un socio con sus reservas.
+ * @author Carlos Dinu
+ */
+
 package modelo;
 
 import java.util.ArrayList;

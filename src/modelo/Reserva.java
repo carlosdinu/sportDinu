@@ -1,3 +1,9 @@
+/**
+ * Representa una reserva: qué socio reserva, en qué actividad,
+ * qué día de la semana y cuántas plazas.
+ * @author Carlos Dinu
+ */
+
 package modelo;
 
 public class Reserva {
