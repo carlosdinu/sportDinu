@@ -7,17 +7,25 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 import modelo.Gimnasio;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-// Clase VentanaPrincipal, aquí se crea la interfaz de la ventana
 public class VentanaPrincipal extends JFrame {
+
+    private static final long serialVersionUID = 1L;
 
     private JTabbedPane pestannas;
     private Gimnasio gimnasio;
+
+    private PanelSocios panelSocios;
+    private PanelReservas panelReservas;
+    private PanelGraficas panelGraficas;
+    private PanelOcupacion panelOcupacion;
 
     public VentanaPrincipal() {
         setTitle("Sport Dinu - Gestión del gimnasio");
@@ -37,7 +45,7 @@ public class VentanaPrincipal extends JFrame {
 
         JMenuItem itemSalir = new JMenuItem("Salir");
         JMenuItem itemAcercaDe = new JMenuItem("Acerca de");
-        
+
         itemSalir.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -45,7 +53,7 @@ public class VentanaPrincipal extends JFrame {
             }
         });
 
-        
+
         itemAcercaDe.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -54,23 +62,43 @@ public class VentanaPrincipal extends JFrame {
                         "Acerca de", JOptionPane.INFORMATION_MESSAGE);
             }
         });
-        
+
         menuArchivo.add(itemSalir);
         menuAyuda.add(itemAcercaDe);
 
         barraMenu.add(menuArchivo);
         barraMenu.add(menuAyuda);
-        
+
         setJMenuBar(barraMenu);
     }
-    
+
     private void crearPestanas() {
         pestannas = new JTabbedPane();
         gimnasio = new Gimnasio();
-        pestannas.addTab("Socios", new PanelSocios(gimnasio));
-        pestannas.addTab("Reservas", new PanelReservas());
-        pestannas.addTab("Gráficas", new PanelGraficas());
-        pestannas.addTab("Ocupación", new PanelOcupacion());
+
+        panelSocios = new PanelSocios(gimnasio);
+        panelReservas = new PanelReservas(gimnasio, this);
+        panelGraficas = new PanelGraficas(gimnasio);
+        panelOcupacion = new PanelOcupacion(gimnasio);
+
+        pestannas.addTab("Socios", panelSocios);
+        pestannas.addTab("Reservas", panelReservas);
+        pestannas.addTab("Gráficas", panelGraficas);
+        pestannas.addTab("Ocupación", panelOcupacion);
+
+        pestannas.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) {
+                panelReservas.actualizarDatos();
+                refrescarPaneles();
+            }
+        });
+
         add(pestannas);
+    }
+
+    public void refrescarPaneles() {
+        panelGraficas.repaint();
+        panelOcupacion.actualizar();
     }
 }

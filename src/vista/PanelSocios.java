@@ -27,6 +27,8 @@ import util.Util;
 
 public class PanelSocios extends JPanel {
 
+	private static final long serialVersionUID = 1L;
+
 	private Gimnasio gimnasio;
 	private List<Socio> socios;
 	
@@ -82,7 +84,7 @@ public class PanelSocios extends JPanel {
 
             @Override
             public boolean isCellEditable(int fila, int columna) {
-                return false; // la tabla solo se edita desde el formulario
+                return false;
             }
         };
 
@@ -158,6 +160,7 @@ public class PanelSocios extends JPanel {
     	
     	if (fila == -1) {
     		Util.mostrarError(this, "Selecciona un socio de la tabla para modificarlo");
+    		return;
     	}
     	
     	Socio datos = leerFormulario();
@@ -181,12 +184,20 @@ public class PanelSocios extends JPanel {
     	int fila = tabla.getSelectedRow();
     	if (fila == -1) {
     		Util.mostrarError(this, "Selecciona un socio para eliminarlo");
+    		return;
     	}
     	
-    	boolean respuesta = Util.confirmar(this, "¿Eliminar a " + socios.get(fila).getNombreCompleto() + "?");
+    	Socio socio = socios.get(fila);
+    	int numReservas = gimnasio.contarReservasSocio(socio);
+    	
+    	String mensaje = "¿Eliminar a " + socio.getNombreCompleto() + "?";
+    	if (numReservas > 0) {
+    		mensaje = mensaje + "\nTambién se borrarán sus " + numReservas + " reservas.";
+    	}
+    	
+    	boolean respuesta = Util.confirmar(this, mensaje);
     	if (respuesta) {
-    		//socios.remove(fila);
-    		// Hay que crear metodo en gimnasio para eliminar el socio del gimnasio
+    		gimnasio.eliminarSocio(socio);
     		actualizarTabla();
     		limpiarFormulario();
     	}
